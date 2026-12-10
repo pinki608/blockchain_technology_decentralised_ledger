@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#23302b">
+<title>Blockchain Technology — Decentralised Ledger</title>
+<style>
+:root{
+  --bg:#f8f6ef;--ink:#222826;--muted:#66706a;--orange:#e06837;
+  --sage:#749179;--gold:#dab15b;--pale:#e8ebe0;--lav:#e0daec;
+  --dark:#23302b;--white:#fff;--line:#d7d8cf;--shadow:0 12px 32px rgba(34,40,38,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(248,246,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:850;letter-spacing:.02em;font-size:.94rem}
+.brand span{color:var(--orange)}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{text-decoration:none;font-size:.78rem;color:var(--muted);padding:6px 10px;border-radius:999px}
+.navlinks a:hover{background:var(--pale);color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.hero{background:var(--dark);color:var(--bg);overflow:hidden;position:relative}
+.hero-inner{max-width:1180px;margin:auto;padding:92px 22px 88px;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.7rem,6vw,5.6rem);line-height:.99;letter-spacing:-.055em;margin:18px 0 22px;max-width:760px}
+.hero p{font-size:1.12rem;color:#d1dad1;max-width:610px}
+.pill{display:inline-block;margin-top:22px;padding:9px 15px;background:var(--orange);color:white;border-radius:999px;font-size:.75rem;font-weight:800;letter-spacing:.08em}
+.ledger-art{min-height:330px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;width:290px;height:290px;border:1px solid #718078;border-radius:50%;opacity:.6}
+.orbit.two{width:220px;height:220px;border-style:dashed}
+.block{position:absolute;width:108px;height:72px;border-radius:16px;display:grid;place-items:center;color:var(--dark);font-weight:900;box-shadow:0 12px 24px #0003}
+.b1{background:var(--orange);top:34px;left:16%}.b2{background:var(--sage);top:100px;right:7%}.b3{background:var(--gold);bottom:46px;left:20%}.b4{background:var(--lav);bottom:32px;right:8%}
+.core{width:82px;height:82px;border-radius:50%;background:var(--bg);color:var(--dark);display:grid;place-items:center;font-weight:950;font-size:1.25rem;z-index:2}
+.section{padding:76px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:30px}
+.kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:900}
+h2{font-size:clamp(1.8rem,3.5vw,3rem);letter-spacing:-.04em;line-height:1.1;margin:8px 0 10px}
+.lead{color:var(--muted);max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border:1px solid #eeeee8;border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.card h3{margin:7px 0 9px;font-size:1.15rem;line-height:1.25}
+.card p{color:var(--muted);margin:0;font-size:.94rem}
+.num{font-size:.72rem;font-weight:900;letter-spacing:.12em;color:var(--orange)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{border-radius:22px;padding:28px;background:var(--pale)}
+.panel.lav{background:var(--lav)}
+.panel.dark{background:var(--dark);color:var(--bg)}
+.panel h3{margin:0 0 12px;font-size:1.15rem}
+.diagram{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.node{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--sage);color:white;font-weight:900}
+.node.orange{background:var(--orange)}
+.arrow{font-weight:900;color:var(--orange);font-size:1.4rem}
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.blockcard{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.blocktop{height:9px;background:var(--orange)}
+.blockcard:nth-child(2) .blocktop{background:var(--sage)}
+.blockcard:nth-child(3) .blocktop{background:var(--gold)}
+.blockbody{padding:17px}
+.blockbody strong{display:block;font-size:1.05rem}
+.blockbody small{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+.step{position:relative;text-align:center;padding:20px 12px;background:white;border-radius:18px;border:1px solid #eeeee8}
+.step b{display:grid;place-items:center;margin:0 auto 12px;width:46px;height:46px;border-radius:50%;background:var(--sage);color:white}
+.step:first-child b,.step:last-child b{background:var(--orange)}
+.step h3{font-size:.9rem;margin:0 0 7px}
+.step p{font-size:.82rem;color:var(--muted);margin:0}
+.note{padding:17px 20px;border-left:4px solid var(--orange);background:#fff8f2;border-radius:0 14px 14px 0;margin-top:24px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border-radius:18px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:640px;background:white}
+th,td{text-align:left;padding:17px 19px;border-bottom:1px solid #ecece5}
+th{background:var(--dark);color:white;font-size:.82rem;letter-spacing:.04em}
+td{font-size:.92rem;color:var(--muted)}
+td:first-child{font-weight:800;color:var(--ink)}
+.use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.use{background:white;padding:22px;border-radius:18px;border-top:5px solid var(--sage);box-shadow:var(--shadow)}
+.use:nth-child(3n+1){border-color:var(--orange)}.use:nth-child(3n){border-color:var(--gold)}
+.use h3{margin:0 0 7px;font-size:1rem}.use p{margin:0;color:var(--muted);font-size:.9rem}
+.example{background:var(--lav);border-radius:24px;padding:28px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.timeline div{background:white;padding:17px;border-radius:15px;position:relative}
+.timeline strong{display:block;color:var(--orange);font-size:.8rem;letter-spacing:.08em}
+.timeline span{font-size:.9rem;font-weight:750}
+.trade{background:var(--dark);color:var(--bg)}
+.trade .lead{color:#c7d0c8}
+.trade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+.trade-item{background:#34433c;padding:20px;border-radius:16px}
+.trade-item strong{display:block;color:var(--gold);font-size:.82rem;letter-spacing:.08em;margin-bottom:5px}
+.trade-item span{color:#e9eee8;font-size:.9rem}
+.checklist{display:grid;gap:12px;margin-top:24px}
+.check{background:white;border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.check strong{font-size:.95rem}.check span{font-size:.88rem;color:var(--muted)}
+.conclusion{background:var(--orange);color:white;padding:70px 0}
+.conclusion h2{max-width:780px;font-size:clamp(2.1rem,4vw,3.8rem)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:28px}
+.takeaway{background:#ffffff20;border:1px solid #ffffff55;padding:17px 19px;border-radius:15px;font-weight:650}
+footer{background:#1b2521;color:#cbd3cb;padding:25px 22px;text-align:center;font-size:.8rem}
+.backtop{position:fixed;right:18px;bottom:18px;background:var(--orange);color:white;text-decoration:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--shadow);font-weight:900}
+@media(max-width:850px){
+ .hero-inner{grid-template-columns:1fr;padding-top:65px;gap:15px}.ledger-art{min-height:260px}
+ .grid,.use-grid{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .section-head{display:block}
+}
+@media(max-width:600px){
+ .nav{align-items:flex-start;flex-direction:column;padding:10px 16px;gap:7px}
+ .navlinks{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:3px}
+ .navlinks a{white-space:nowrap;font-size:.72rem}
+ .wrap{padding:0 16px}
+ .hero-inner{padding:58px 17px 45px}
+ h1{font-size:2.75rem}
+ .hero p{font-size:1rem}
+ .ledger-art{min-height:220px;transform:scale(.86);margin:-5px 0}
+ .section{padding:55px 0}
+ .grid,.split,.use-grid,.trade-grid,.takeaways{grid-template-columns:1fr}
+ .chain{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .step{padding:16px 10px}
+ .timeline{grid-template-columns:1fr 1fr}
+ .check{grid-template-columns:1fr;gap:5px}
+ .card{padding:20px}
+}
+@media(max-width:380px){.steps{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav">
+    <div class="brand">BLOCKCHAIN <span>/</span> LEDGER</div>
+    <div class="navlinks">
+      <a href="#overview">Overview</a><a href="#anatomy">How it works</a><a href="#consensus">Consensus</a>
+      <a href="#models">Types</a><a href="#uses">Applications</a><a href="#limits">Challenges</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Technology • Foundations</div>
+      <h1>Blockchain<br>Technology</h1>
+      <p>A decentralised ledger for recording, sharing and verifying digital transactions.</p>
+      <span class="pill">PROJECT PRESENTATION</span>
+    </div>
+    <div class="ledger-art" aria-label="Abstract illustration of connected ledger blocks">
+      <div class="orbit"></div><div class="orbit two"></div>
+      <div class="block b1">BLOCK 01</div><div class="block b2">BLOCK 02</div>
+      <div class="block b3">BLOCK 03</div><div class="block b4">LEDGER</div>
+      <div class="core">D-L</div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="section" id="overview"><div class="wrap">
+  <div class="section-head"><div><div class="kicker">01 / The big idea</div><h2>A shared record, not a single master file</h2><p class="lead">Blockchain helps multiple participants maintain a common transaction history. Instead of depending only on one central record keeper, the network follows shared rules.</p></div></div>
+  <div class="split">
+    <div class="panel"><h3>Centralised database</h3><div class="diagram"><div class="node orange">DB</div><span class="arrow">↔</span><div class="node">A</div><div class="node">B</div><div class="node">C</div></div><p>One organisation controls the main copy and decides who can update or access it.</p></div>
+    <div class="panel lav"><h3>Decentralised ledger</h3><div class="diagram"><div class="node orange">1</div><span class="arrow">—</span><div class="node">2</div><span class="arrow">—</span><div class="node">3</div><div class="node">4</div><div class="node orange">5</div></div><p>Multiple network participants maintain synchronised copies under agreed validation rules.</p></div>
+  </div>
+  <div class="note"><strong>Key shift:</strong> Trust is supported by shared rules, cryptography and network agreement—not only by one central operator.</div>
+</div></section>
+
+<section class="section" id="anatomy" style="background:#f0efe8"><div class="wrap">
+  <div class="kicker">02 / Anatomy</div><h2>What makes a ledger a blockchain?</h2><p class="lead">Transactions are grouped into blocks. Each block contains a cryptographic hash and a reference to the previous block, forming a connected chain.</p>
+  <div class="chain">
+    <div class="blockcard"><div class="blocktop"></div><div class="blockbody"><strong>BLOCK 01</strong><small>Transactions A–C</small><p>Hash + previous hash</p></div></div>
+    <div class="blockcard"><div class="blocktop"></div><div class="blockbody"><strong>BLOCK 02</strong><small>Transactions D–F</small><p>Hash + previous hash</p></div></div>
+    <div class="blockcard"><div class="blocktop"></div><div class="blockbody"><strong>BLOCK 03</strong><small>Transactions G–I</small><p>Hash + previous hash</p></div></div>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <article class="card"><div class="num">PART 01</div><h3>Transactions</h3><p>The events or exchanges that participants want the network to record.</p></article>
+    <article class="card"><div class="num">PART 02</div><h3>Hash</h3><p>A digital fingerprint calculated from block data. A change in data changes its hash.</p></article>
+    <article class="card"><div class="num">PART 03</div><h3>Previous-hash link</h3><p>Connects blocks and helps reveal unauthorised changes to earlier records.</p></article>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="kicker">03 / Transaction lifecycle</div><h2>From request to confirmed record</h2><p class="lead">A simplified view of how a transaction becomes part of the shared ledger. The exact process depends on the blockchain protocol.</p>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Create</h3><p>A user initiates a transaction.</p></div>
+    <div class="step"><b>02</b><h3>Broadcast</h3><p>The request is shared with network nodes.</p></div>
+    <div class="step"><b>03</b><h3>Validate</h3><p>Rules and digital signatures are checked.</p></div>
+    <div class="step"><b>04</b><h3>Agree</h3><p>The network reaches consensus.</p></div>
+    <div class="step"><b>05</b><h3>Record</h3><p>A new block is added to the ledger.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="consensus" style="background:#f0efe8"><div class="wrap">
+  <div class="kicker">04 / Network agreement</div><h2>Consensus: how nodes agree</h2><p class="lead">Consensus mechanisms help a distributed network decide which valid records to accept.</p>
+  <div class="grid" style="margin-top:28px">
+    <article class="card"><div class="num">METHOD 01</div><h3>Proof of Work</h3><p>Participants expend computing power to propose blocks. It can provide strong security, but may consume substantial energy.</p></article>
+    <article class="card"><div class="num">METHOD 02</div><h3>Proof of Stake</h3><p>Validators commit eligible assets and are selected under protocol rules. Penalties can discourage dishonest behaviour.</p></article>
+    <article class="card"><div class="num">METHOD 03</div><h3>Permissioned BFT</h3><p>A defined group of validators exchange messages and agree on records. Often suited to enterprise networks.</p></article>
+  </div>
+  <div class="note">There is no universally best mechanism. The choice depends on openness, trust assumptions, speed, cost and governance.</div>
+</div></section>
+
+<section class="section" id="models"><div class="wrap">
+  <div class="kicker">05 / Network models</div><h2>Not every blockchain is open to everyone</h2><p class="lead">Access and governance vary according to the purpose and participants of the network.</p>
+  <div class="grid" style="margin-top:28px">
+    <article class="card"><div class="num">OPEN NETWORK</div><h3>Public blockchain</h3><p>Anyone may generally read and participate under the network rules. It offers open participation and broad transparency.</p></article>
+    <article class="card"><div class="num">CONTROLLED ACCESS</div><h3>Private blockchain</h3><p>A single organisation controls participation and permissions. It is often used for restricted internal workflows.</p></article>
+    <article class="card"><div class="num">SHARED GOVERNANCE</div><h3>Consortium blockchain</h3><p>A group of organisations jointly governs the network, supporting collaboration across institutions.</p></article>
+  </div>
+  <div class="note">A permissioned ledger can still be distributed. Decentralisation is a spectrum, not a simple yes-or-no label.</div>
+</div></section>
+
+<section class="section" style="background:#f0efe8"><div class="wrap">
+  <div class="kicker">06 / Supporting technologies</div><h2>Cryptography and smart contracts</h2><p class="lead">These technologies help protect transactions and automate rules agreed by network participants.</p>
+  <div class="split" style="margin-top:28px">
+    <div class="panel"><h3>Public-key cryptography</h3><div class="diagram"><div class="node orange">KEY</div><span class="arrow">→</span><div class="node">SIGN</div></div><p>Digital signatures help prove that a transaction was authorised by the holder of a private key. A public key can be used to verify the signature.</p></div>
+    <div class="panel lav"><h3>Smart contracts</h3><div class="diagram" style="flex-direction:column"><div class="card" style="padding:12px 18px"><strong>IF condition is met</strong></div><span class="arrow">↓</span><div class="node orange" style="border-radius:14px;width:auto;padding:0 20px">AUTOMATIC ACTION</div></div><p>Smart contracts are programs deployed on a blockchain that execute predefined logic when specified conditions are met.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="uses"><div class="wrap">
+  <div class="kicker">07 / Where it is used</div><h2>Applications beyond cryptocurrency</h2><p class="lead">A shared ledger may be useful when several parties need a consistent, auditable record.</p>
+  <div class="use-grid" style="margin-top:28px">
+    <article class="use"><h3>Supply chains</h3><p>Track product movement and hand-offs across suppliers, carriers and retailers.</p></article>
+    <article class="use"><h3>Digital identity</h3><p>Support verifiable credentials and controlled sharing of identity claims.</p></article>
+    <article class="use"><h3>Finance</h3><p>Coordinate settlement, tokenised assets and shared transaction records.</p></article>
+    <article class="use"><h3>Health data</h3><p>Record consent or access events while sensitive records remain protected elsewhere.</p></article>
+    <article class="use"><h3>Public records</h3><p>Create audit trails for registries, licences or document verification.</p></article>
+    <article class="use"><h3>Energy</h3><p>Coordinate energy certificates or local trading arrangements.</p></article>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="kicker">08 / Worked example</div><h2>Tracing a product across a supply chain</h2><p class="lead">Each organisation adds a signed event to a shared history.</p>
+  <div class="example" style="margin-top:25px">
+    <div class="timeline">
+      <div><strong>01 / FARM</strong><span>Harvest batch created</span></div>
+      <div><strong>02 / PROCESSOR</strong><span>Batch packed and labelled</span></div>
+      <div><strong>03 / CARRIER</strong><span>Shipment collected</span></div>
+      <div><strong>04 / RETAILER</strong><span>Delivery received</span></div>
+    </div>
+    <p><strong>What the ledger can show:</strong> who recorded an event, when it was recorded, and which batch or shipment it refers to.</p>
+  </div>
+  <div class="note"><strong>Important:</strong> Blockchain can protect the history of submitted data; it cannot guarantee that the original physical-world data was truthful.</div>
+</div></section>
+
+<section class="section" style="background:#f0efe8"><div class="wrap">
+  <div class="kicker">09 / Value proposition</div><h2>What can blockchain improve?</h2>
+  <div class="grid" style="margin-top:28px">
+    <article class="card"><h3>Shared visibility</h3><p>Participants can refer to a common version of events.</p></article>
+    <article class="card"><h3>Tamper evidence</h3><p>Hash links make unauthorised changes easier to detect.</p></article>
+    <article class="card"><h3>Auditability</h3><p>A chronological record can support review and accountability.</p></article>
+    <article class="card"><h3>Automation</h3><p>Smart contracts can execute defined rules.</p></article>
+    <article class="card"><h3>Resilience</h3><p>Replicated copies can reduce dependence on one central system.</p></article>
+    <article class="card"><h3>Coordination</h3><p>Independent organisations can work from a shared record.</p></article>
+  </div>
+</div></section>
+
+<section class="section trade" id="limits"><div class="wrap">
+  <div class="kicker" style="color:var(--gold)">10 / Trade-offs</div><h2>Where the technology can struggle</h2><p class="lead">A blockchain is not automatically faster, cheaper or more private than a conventional database.</p>
+  <div class="trade-grid">
+    <div class="trade-item"><strong>SCALABILITY</strong><span>Some networks process fewer transactions per second than centralised systems.</span></div>
+    <div class="trade-item"><strong>PRIVACY</strong><span>Transparent records can conflict with confidentiality and data-protection needs.</span></div>
+    <div class="trade-item"><strong>COST & ENERGY</strong><span>Infrastructure, fees and some consensus methods can be resource-intensive.</span></div>
+    <div class="trade-item"><strong>GOVERNANCE</strong><span>Participants must agree on upgrades, permissions and dispute handling.</span></div>
+    <div class="trade-item"><strong>IRREVERSIBILITY</strong><span>Mistakes may be difficult to correct once records are confirmed.</span></div>
+  </div>
+  <p style="color:var(--gold);font-weight:750;margin-top:25px">Good design starts by asking whether a shared ledger is genuinely needed.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="kicker">11 / Decision guide</div><h2>Should an organisation use blockchain?</h2><p class="lead">Ask these questions before choosing the technology.</p>
+  <div class="checklist">
+    <div class="check"><strong>Are there multiple independent parties?</strong><span>If no, a normal database may be simpler.</span></div>
+    <div class="check"><strong>Do they need a shared, auditable history?</strong><span>If no, shared-ledger features may add little value.</span></div>
+    <div class="check"><strong>Can the parties agree on common rules?</strong><span>If no, governance may become the main obstacle.</span></div>
+    <div class="check"><strong>Can sensitive data be protected?</strong><span>If no, privacy requirements may rule it out.</span></div>
+  </div>
+  <div class="note"><strong>Rule of thumb:</strong> Choose blockchain for shared trust and coordination—not simply because it is new.</div>
+</div></section>
+
+<section class="conclusion"><div class="wrap">
+  <div class="eyebrow" style="color:#fff">Key takeaways</div>
+  <h2>Blockchain is a design choice, not a magic solution.</h2>
+  <div class="takeaways">
+    <div class="takeaway">Distributed copies reduce dependence on one central record keeper.</div>
+    <div class="takeaway">Cryptography and consensus help participants verify shared records.</div>
+    <div class="takeaway">Use cases include supply chains, credentials, finance and audit trails.</div>
+    <div class="takeaway">Privacy, governance, cost and scalability must be considered.</div>
+  </div>
+</div></section>
+</main>
+<footer>BLOCKCHAIN TECHNOLOGY • DECENTRALISED LEDGER<br>Project presentation · Responsive HTML + CSS</footer>
+<a class="backtop" href="#" aria-label="Back to top">↑</a>
+</body>
+</html>
